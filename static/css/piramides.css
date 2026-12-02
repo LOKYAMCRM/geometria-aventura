@@ -1,0 +1,824 @@
+
+/* MUNDO 07 - PIRÁMIDES DE EGIPTO */
+
+#modulo-piramides {
+
+    --pir-principal: #a16207;
+    --pir-secundario: #eab308;
+    --pir-fondo: #fef3c7;
+    --pir-texto: #713f12;
+
+    min-height: 100vh;
+    padding: 25px;
+
+    color: var(--pir-texto);
+
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            #fde68a88,
+            transparent 40%
+        ),
+        linear-gradient(
+            145deg,
+            #fef3c7,
+            #fffbeb,
+            #fffdf5
+        );
+
+}
+
+/* CABECERA */
+
+.cabecera-piramides {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding-bottom: 25px;
+
+}
+
+.titulo-piramides {
+
+    text-align: center;
+    color: var(--pir-principal);
+
+}
+
+.titulo-piramides span {
+
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 5px;
+
+}
+
+.titulo-piramides h1 {
+
+    font-size: clamp(28px, 4vw, 52px);
+    margin: 8px 0;
+
+}
+
+.titulo-piramides p {
+
+    font-size: 22px;
+    font-weight: bold;
+
+}
+
+#volver-mapa-piramides {
+
+    padding: 14px 22px;
+
+    background: var(--pir-principal);
+    color: white;
+
+    border: 2px solid white;
+    border-radius: 15px;
+
+    font-size: 17px;
+    cursor: pointer;
+
+}
+
+.sello-piramides {
+
+    font-size: clamp(20px, 2vw, 32px);
+
+    font-weight: 900;
+    color: #ffdf35;
+
+    -webkit-text-stroke: 1px #92400e;
+
+    text-shadow: 0 3px 0 #92400e;
+
+}
+
+/* MENÚ PRINCIPAL */
+
+.menu-piramides {
+
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 12px;
+    margin-bottom: 25px;
+
+}
+
+.menu-piramides button {
+
+    padding: 17px 10px;
+
+    background: #ffffffdd;
+    color: var(--pir-principal);
+
+    border: 2px solid white;
+    border-radius: 16px;
+
+    font-size: clamp(14px, 1.4vw, 20px);
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px #713f1212;
+
+    transition: .25s;
+
+}
+
+.menu-piramides button:hover,
+.menu-piramides button.activo {
+
+    background: var(--pir-principal);
+    color: white;
+
+    transform: translateY(-3px);
+
+}
+
+/* DISTRIBUCIÓN DEL EXPLORADOR */
+
+#contenido-piramides {
+
+    max-width: 1600px;
+    margin: auto;
+
+}
+
+.piramides-layout {
+
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+
+    gap: 25px;
+
+}
+
+.panel-piramide-3d {
+
+    position: relative;
+    overflow: hidden;
+
+    border: 3px solid white;
+    border-radius: 25px;
+
+    background: radial-gradient(
+        ellipse,
+        #ffffff,
+        #fde68a
+    );
+
+    box-shadow: 0 10px 35px #713f1215;
+
+}
+
+.canvas-piramide {
+
+    display: block;
+
+    width: 100%;
+    height: clamp(350px, 57vh, 700px);
+
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+
+}
+
+.canvas-piramide:active {
+
+    cursor: grabbing;
+
+}
+
+.ayuda-piramide {
+
+    padding: 18px;
+
+    text-align: center;
+    font-weight: bold;
+
+    color: var(--pir-principal);
+
+}
+
+/* PANEL DE CONTROLES */
+
+.panel-piramide-info {
+
+    padding: 25px;
+
+    background: #ffffffee;
+
+    border: 3px solid white;
+    border-radius: 25px;
+
+    box-shadow: 0 10px 35px #713f1215;
+
+}
+
+.panel-piramide-info h2 {
+
+    color: var(--pir-principal);
+
+    font-size: 30px;
+    margin-bottom: 20px;
+
+}
+
+.control-piramide {
+
+    margin: 22px 0;
+
+}
+
+.control-piramide label {
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    margin-bottom: 12px;
+
+}
+
+.control-piramide select {
+
+    width: 100%;
+    padding: 14px;
+
+    border: 2px solid #eab308;
+    border-radius: 12px;
+
+    background: white;
+    color: var(--pir-principal);
+
+    font-size: 18px;
+
+}
+
+.control-piramide input[type="range"] {
+
+    width: 100%;
+    accent-color: var(--pir-principal);
+
+}
+
+.opciones-piramide {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 18px;
+    margin: 20px 0;
+
+}
+
+.opciones-piramide label {
+
+    font-size: 17px;
+    cursor: pointer;
+
+}
+
+.opciones-piramide input {
+
+    accent-color: var(--pir-principal);
+
+}
+
+/* FÓRMULAS MATEMÁTICAS */
+
+.formula-piramide {
+
+    margin: 15px 0;
+    padding: 20px;
+
+    background: #fef3c7;
+
+    border-radius: 18px;
+
+    text-align: center;
+
+}
+
+.formula-piramide h3 {
+
+    color: var(--pir-principal);
+    font-size: 18px;
+
+    margin-bottom: 12px;
+
+}
+
+.formula-piramide .expresion {
+
+    font-family: Cambria, Georgia, serif;
+    font-size: 30px;
+
+}
+
+.resultado-piramide {
+
+    color: var(--pir-principal);
+
+    font-size: 28px;
+    font-weight: bold;
+
+    margin-top: 15px;
+
+}
+
+/* FRACCIONES VERTICALES */
+
+.fraccion-piramide {
+
+    display: inline-flex;
+    flex-direction: column;
+
+    vertical-align: middle;
+    text-align: center;
+
+    margin: 0 5px;
+
+}
+
+.fraccion-piramide > span:first-child {
+
+    padding: 3px 8px;
+
+    border-bottom: 2px solid currentColor;
+
+}
+
+.fraccion-piramide > span:last-child {
+
+    padding: 3px 8px;
+
+}
+
+/* RADICALES */
+
+.radical-piramide {
+
+    display: inline-flex;
+    align-items: stretch;
+
+    vertical-align: middle;
+
+}
+
+.radical-piramide > span:first-child {
+
+    font-size: 1.2em;
+
+}
+
+.radical-piramide > span:last-child {
+
+    border-top: 2px solid currentColor;
+    padding: 2px 4px;
+
+}
+
+/* TEORÍA ILUSTRADA */
+
+.teoria-piramides {
+
+    max-width: 1500px;
+    margin: auto;
+
+}
+
+.tarjetas-piramides {
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+
+}
+
+.tarjeta-piramide {
+
+    padding: 25px;
+
+    background: #ffffffee;
+
+    border: 3px solid white;
+    border-radius: 25px;
+
+    box-shadow: 0 10px 30px #713f1215;
+
+    transition: .3s;
+
+}
+
+.tarjeta-piramide:hover {
+
+    transform: translateY(-4px);
+
+}
+
+.tarjeta-piramide h2 {
+
+    font-size: 30px;
+    color: var(--pir-principal);
+
+    margin-bottom: 15px;
+
+}
+
+.tarjeta-piramide p {
+
+    font-size: 20px;
+    line-height: 1.5;
+
+    margin: 10px 0;
+
+}
+
+.tarjeta-piramide-completa {
+
+    grid-column: 1 / -1;
+
+}
+
+.grafico-piramide {
+
+    display: flex;
+    justify-content: center;
+
+    margin: 20px 0;
+    padding: 15px;
+
+    background: radial-gradient(
+        ellipse,
+        white,
+        #fef3c7
+    );
+
+    border-radius: 20px;
+
+}
+
+.grafico-piramide svg {
+
+    width: 100%;
+    max-width: 420px;
+
+    height: 290px;
+
+}
+
+.grafico-piramide svg text {
+
+    font-family: Cambria, Georgia, serif;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    stroke: none;
+
+}
+
+/* BOTONES DE ANIMACIÓN */
+
+.botones-piramide {
+
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    padding: 18px;
+
+}
+
+.botones-piramide button {
+
+    padding: 15px 22px;
+
+    background: var(--pir-principal);
+    color: white;
+
+    border: 2px solid white;
+    border-radius: 15px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px #00000020;
+
+    transition: .25s;
+
+}
+
+.botones-piramide button:hover {
+
+    transform: translateY(-4px);
+
+}
+
+.firma-piramides {
+
+    text-align: center;
+
+    color: var(--pir-principal);
+
+    font-size: 30px;
+    font-weight: 900;
+
+    padding: 30px;
+
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 850px) {
+
+    #modulo-piramides {
+
+        padding: 12px;
+
+    }
+
+    .cabecera-piramides {
+
+        justify-content: center;
+        text-align: center;
+
+    }
+
+    .menu-piramides {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .piramides-layout,
+    .tarjetas-piramides {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .panel-piramide-info,
+    .tarjeta-piramide {
+
+        padding: 16px;
+
+    }
+
+}
+
+/* ELEMENTOS GEOMÉTRICOS DE LA PIRÁMIDE */
+
+.leyenda-medidas-piramide {
+
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    padding: 20px;
+
+    font-size: 17px;
+    font-weight: bold;
+
+}
+
+.datos-estructura-pir {
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 10px;
+    margin: 20px 0;
+
+}
+
+.datos-estructura-pir > div {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    gap: 8px;
+
+    padding: 18px 8px;
+
+    background: #fef3c7;
+
+    border: 2px solid #fde68a;
+    border-radius: 18px;
+
+}
+
+.datos-estructura-pir strong {
+
+    color: #a16207;
+
+    font-size: 35px;
+    font-weight: 900;
+
+}
+
+.datos-estructura-pir span {
+
+    color: #713f12;
+    font-size: 16px;
+    font-weight: bold;
+
+}
+
+.resultado-piramide {
+
+    line-height: 1.8;
+
+}
+
+.formula-piramide {
+
+    overflow-wrap: anywhere;
+
+}
+
+.formula-piramide .expresion {
+
+    font-size: clamp(20px, 2vw, 30px);
+
+}
+
+@media (max-width: 700px) {
+
+    .leyenda-medidas-piramide {
+
+        font-size: 14px;
+        gap: 10px;
+
+    }
+
+    .resultado-piramide {
+
+        font-size: 23px;
+
+    }
+
+}
+/* DESARROLLO PLANO DE PIRÁMIDES */
+
+#desplegar-piramide {
+
+    background: linear-gradient(
+        180deg, #22c55e, #15803d
+    );
+
+}
+
+#pausar-desarrollo-pir {
+
+    background: linear-gradient(
+        180deg, #f59e0b, #d97706
+    );
+
+}
+
+#reiniciar-desarrollo-pir {
+
+    background: linear-gradient(
+        180deg, #64748b, #334155
+    );
+
+}
+
+/* COMPARACIÓN DE VOLÚMENES */
+
+#contador-volumen-pir {
+
+    text-align: center;
+
+    color: #0369a1;
+
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 900;
+
+}
+
+.barra-volumen-pir {
+
+    height: 22px;
+
+    margin: 15px 12%;
+
+    background: #dbeafe;
+
+    border: 3px solid white;
+    border-radius: 30px;
+
+    overflow: hidden;
+
+}
+
+#progreso-volumen-pir {
+
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #67e8f9,
+        #0284c7,
+        #0369a1
+    );
+
+    border-radius: 30px;
+
+}
+
+#verter-piramide {
+
+    background: linear-gradient(
+        180deg, #38bdf8, #0369a1
+    );
+
+}
+
+#verter-piramide:disabled {
+
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
+
+}
+
+#pausar-volumen-pir {
+
+    background: #d97706;
+
+}
+
+#reiniciar-volumen-pir {
+
+    background: #64748b;
+
+}
+
+.formula-transferencia-pir {
+
+    background: #e0f2fe;
+    border: 2px solid #38bdf8;
+
+}
+
+.formula-transferencia-pir h3,
+.formula-transferencia-pir
+.resultado-piramide {
+
+    color: #0369a1;
+
+}
+
+#conclusion-volumen-pir {
+
+    padding: 25px;
+    margin-top: 20px;
+
+    background: #dcfce7;
+
+    border: 2px solid #22c55e;
+    border-radius: 20px;
+
+    text-align: center;
+
+    color: #166534;
+
+}
+
+#conclusion-volumen-pir h2 {
+
+    font-size: 25px;
+    color: #15803d;
+
+}
+
+#conclusion-volumen-pir .expresion {
+
+    margin-top: 20px;
+
+    font-family: Cambria, Georgia, serif;
+    font-size: 32px;
+
+}

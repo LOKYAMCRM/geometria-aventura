@@ -1,0 +1,895 @@
+
+/* MUNDOS 05 Y 06 - CILINDROS */
+
+#modulo-cilindros {
+
+    --cil-principal: #0891b2;
+    --cil-secundario: #22d3ee;
+    --cil-fondo: #cffafe;
+    --cil-acento: #facc15;
+
+    min-height: 100vh;
+    padding: 25px;
+
+    color: #164e63;
+
+    background:
+        radial-gradient(
+            circle at 10% 15%,
+            #ffffff99,
+            transparent 35%
+        ),
+        linear-gradient(
+            145deg,
+            var(--cil-fondo),
+            #ffffff
+        );
+}
+
+/* IDENTIDAD DE CADA MUNDO */
+
+#modulo-cilindros[data-mundo="5"] {
+
+    --cil-principal: #0e7490;
+    --cil-secundario: #22d3ee;
+    --cil-fondo: #cffafe;
+
+}
+
+#modulo-cilindros[data-mundo="6"] {
+
+    --cil-principal: #0369a1;
+    --cil-secundario: #38bdf8;
+    --cil-fondo: #dbeafe;
+
+}
+
+/* CABECERA */
+
+.cabecera-cilindros {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    color: var(--cil-principal);
+    padding-bottom: 25px;
+
+}
+
+.titulo-cilindros {
+    text-align: center;
+}
+
+.titulo-cilindros span {
+
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 4px;
+
+}
+
+.titulo-cilindros h1 {
+
+    font-size: clamp(28px, 4vw, 52px);
+    margin: 8px 0;
+
+}
+
+.titulo-cilindros p {
+
+    font-size: 22px;
+    font-weight: bold;
+
+}
+
+#volver-mapa-cilindros {
+
+    padding: 14px 22px;
+
+    background: var(--cil-principal);
+    color: white;
+
+    border: 2px solid white;
+    border-radius: 15px;
+
+    font-size: 17px;
+    cursor: pointer;
+
+}
+
+.sello-cilindros {
+
+    font-size: clamp(20px, 2vw, 32px);
+    color: #ffdf35;
+    font-weight: 900;
+
+    -webkit-text-stroke:
+        1px var(--cil-principal);
+
+    text-shadow:
+        0 3px 0 var(--cil-principal);
+
+}
+
+/* MENÚ DE NAVEGACIÓN */
+
+.menu-cilindros {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 12px;
+    margin-bottom: 25px;
+
+}
+
+.menu-cilindros button {
+
+    padding: 17px 10px;
+
+    border: 2px solid white;
+    border-radius: 16px;
+
+    background: #ffffffcc;
+    color: var(--cil-principal);
+
+    font-size: clamp(14px, 1.4vw, 20px);
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px #00000012;
+
+    transition: .25s;
+
+}
+
+.menu-cilindros button:hover,
+.menu-cilindros button.activo {
+
+    background: var(--cil-principal);
+    color: white;
+
+    transform: translateY(-3px);
+
+}
+
+/* DISTRIBUCIÓN DEL EXPLORADOR */
+
+#contenido-cilindros {
+
+    max-width: 1600px;
+    margin: auto;
+
+}
+
+.cilindros-layout {
+
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+
+}
+
+.panel-cilindro-3d {
+
+    position: relative;
+    overflow: hidden;
+
+    border: 3px solid white;
+    border-radius: 25px;
+
+    background: radial-gradient(
+        ellipse,
+        #ffffff,
+        var(--cil-fondo)
+    );
+
+    box-shadow: 0 10px 35px #00000015;
+
+}
+
+.canvas-cilindro {
+
+    display: block;
+
+    width: 100%;
+    height: clamp(350px, 57vh, 700px);
+
+    cursor: grab;
+
+    touch-action: none;
+    user-select: none;
+
+}
+
+.canvas-cilindro:active {
+    cursor: grabbing;
+}
+
+.ayuda-cilindro {
+
+    padding: 18px;
+
+    text-align: center;
+    font-weight: bold;
+
+    color: var(--cil-principal);
+
+}
+
+/* PANEL MATEMÁTICO */
+
+.panel-cilindro-info {
+
+    padding: 25px;
+
+    background: #ffffffdd;
+
+    border: 3px solid white;
+    border-radius: 25px;
+
+    box-shadow: 0 10px 35px #00000015;
+
+}
+
+.panel-cilindro-info h2 {
+
+    color: var(--cil-principal);
+    font-size: 30px;
+    margin-bottom: 20px;
+
+}
+
+.control-cilindro {
+    margin: 22px 0;
+}
+
+.control-cilindro label {
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    margin-bottom: 12px;
+
+}
+
+.control-cilindro input[type="range"] {
+
+    width: 100%;
+    accent-color: var(--cil-principal);
+
+}
+
+.control-cilindro select {
+
+    width: 100%;
+    padding: 14px;
+
+    border: 2px solid var(--cil-secundario);
+    border-radius: 12px;
+
+    font-size: 19px;
+    color: var(--cil-principal);
+
+    background: white;
+
+}
+
+/* TIPOS DE CILINDROS */
+
+.tipo-cilindro {
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+    margin: 20px 0;
+
+}
+
+.tipo-cilindro button {
+
+    padding: 14px;
+
+    border: 2px solid var(--cil-secundario);
+    border-radius: 12px;
+
+    color: var(--cil-principal);
+    background: white;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+.tipo-cilindro button.activo {
+
+    color: white;
+    background: var(--cil-principal);
+
+}
+
+/* OPCIONES DEL VISOR */
+
+.opciones-cilindro {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    margin: 20px 0;
+
+}
+
+.opciones-cilindro label {
+
+    font-size: 17px;
+    cursor: pointer;
+
+}
+
+.opciones-cilindro input {
+
+    accent-color: var(--cil-principal);
+
+}
+
+/* FÓRMULAS */
+
+.formula-cilindro {
+
+    margin: 15px 0;
+    padding: 20px;
+
+    background: var(--cil-fondo);
+
+    border-radius: 18px;
+
+    text-align: center;
+
+}
+
+.formula-cilindro h3 {
+
+    color: var(--cil-principal);
+
+    font-size: 18px;
+    margin-bottom: 12px;
+
+}
+
+.formula-cilindro .expresion {
+
+    font-family: Cambria, Georgia, serif;
+    font-size: 30px;
+
+}
+
+.resultado-cilindro {
+
+    color: var(--cil-principal);
+    font-size: 28px;
+    font-weight: bold;
+
+    margin-top: 15px;
+
+}
+
+/* TEORÍA ILUSTRADA */
+
+.teoria-cilindros {
+
+    max-width: 1500px;
+    margin: auto;
+
+}
+
+.tarjetas-cilindros {
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+
+}
+
+.tarjeta-cilindro {
+
+    padding: 25px;
+
+    background: #ffffffeb;
+
+    border: 3px solid white;
+    border-radius: 25px;
+
+    box-shadow: 0 10px 30px #00000015;
+
+}
+
+.tarjeta-cilindro h2 {
+
+    font-size: 30px;
+    color: var(--cil-principal);
+
+    margin-bottom: 15px;
+
+}
+
+.tarjeta-cilindro p {
+
+    font-size: 20px;
+    line-height: 1.5;
+
+    margin: 10px 0;
+
+}
+
+.grafico-cilindro {
+
+    display: flex;
+    justify-content: center;
+
+    margin: 20px 0;
+    padding: 15px;
+
+    background: radial-gradient(
+        ellipse,
+        white,
+        var(--cil-fondo)
+    );
+
+    border-radius: 20px;
+
+}
+
+.grafico-cilindro svg {
+
+    display: block;
+
+    width: 100%;
+    max-width: 370px;
+    height: 280px;
+
+}
+
+.grafico-cilindro svg text {
+
+    font-family: Cambria, Georgia, serif;
+    font-size: 18px;
+    font-weight: bold;
+
+    stroke: none;
+
+}
+
+.tarjeta-cilindro-completa {
+
+    grid-column: 1 / -1;
+
+}
+
+/* BOTONES DE ANIMACIÓN */
+
+.botones-cilindro {
+
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    padding: 18px;
+
+}
+
+.botones-cilindro button {
+
+    padding: 15px 22px;
+
+    background: var(--cil-principal);
+    color: white;
+
+    border: 2px solid white;
+    border-radius: 15px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px #00000020;
+    transition: .25s;
+
+}
+
+.botones-cilindro button:hover {
+
+    transform: translateY(-4px);
+
+}
+
+.firma-cilindros {
+
+    text-align: center;
+    font-size: 30px;
+    font-weight: 900;
+
+    padding: 30px;
+
+    color: var(--cil-principal);
+
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 850px) {
+
+    #modulo-cilindros {
+        padding: 12px;
+    }
+
+    .cabecera-cilindros {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .menu-cilindros {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cilindros-layout,
+    .tarjetas-cilindros {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-cilindro-info,
+    .tarjeta-cilindro {
+        padding: 16px;
+    }
+
+}
+
+/* TEORÍA VISUAL PROF. MYKING */
+
+.introduccion-cilindros {
+    text-align: center;
+    margin-bottom: 25px;
+    padding: 35px;
+}
+
+.introduccion-cilindros h2 {
+    font-size: clamp(28px, 4vw, 50px);
+    margin: 18px 0;
+}
+
+.etiqueta-cilindros {
+    color: var(--cil-principal);
+    letter-spacing: 4px;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.leyenda-cilindros {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 25px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.tarjeta-cilindro {
+    transition:
+        transform .3s,
+        box-shadow .3s;
+}
+
+.tarjeta-cilindro:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px #164e6322;
+}
+
+.grafico-cilindro {
+    overflow: hidden;
+}
+
+.grafico-cilindro svg {
+    transition: transform .35s;
+}
+
+.tarjeta-cilindro:hover svg {
+    transform: scale(1.05);
+}
+
+.resumen-cilindros {
+
+    margin-top: 30px;
+    padding: 30px;
+
+    border: 3px solid white;
+    border-radius: 25px;
+
+    background: linear-gradient(
+        135deg,
+        var(--cil-principal),
+        #164e63
+    );
+
+    color: white;
+    text-align: center;
+
+    box-shadow: 0 10px 35px #164e6333;
+}
+
+.resumen-cilindros h2 {
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.formulario-cilindros {
+
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit, minmax(200px, 1fr)
+    );
+
+    gap: 20px;
+}
+
+.formulario-cilindros > div {
+
+    background: #ffffff18;
+
+    border: 1px solid #ffffff55;
+    border-radius: 20px;
+
+    padding: 25px 15px;
+}
+
+.formulario-cilindros p {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.formulario-cilindros strong {
+    font-family: Cambria, Georgia, serif;
+    font-size: 38px;
+    color: #ffdf35;
+}
+
+#ir-explorador-cilindro {
+
+    margin-top: 25px;
+    padding: 16px 30px;
+
+    background: #ffdf35;
+    color: #164e63;
+
+    border: 3px solid white;
+    border-radius: 30px;
+
+    font-size: 20px;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition: transform .25s;
+}
+
+#ir-explorador-cilindro:hover {
+    transform: translateY(-4px);
+}
+
+@media (max-width: 700px) {
+
+    .formulario-cilindros {
+        grid-template-columns: 1fr;
+    }
+
+    .introduccion-cilindros {
+        padding: 20px;
+    }
+
+}
+
+/* ANIMACIÓN DEL SÓLIDO DE REVOLUCIÓN */
+
+.angulo-revolucion {
+
+    text-align: center;
+
+    font-size: 55px;
+    font-weight: 900;
+
+    color: var(--cil-principal);
+
+    text-shadow: 0 3px 0 white;
+
+}
+
+.escala-revolucion {
+
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 10px;
+
+    font-weight: bold;
+    font-size: 14px;
+
+    color: var(--cil-principal);
+
+}
+
+.leyenda-revolucion {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    background: var(--cil-fondo);
+
+    border-radius: 18px;
+
+    padding: 20px;
+    margin: 20px 0;
+
+    font-size: 18px;
+    font-weight: bold;
+
+}
+
+#iniciar-revolucion {
+
+    background: linear-gradient(
+        180deg, #22c55e, #15803d
+    );
+
+}
+
+#pausar-revolucion {
+
+    background: linear-gradient(
+        180deg, #f59e0b, #d97706
+    );
+
+}
+
+#reiniciar-revolucion {
+
+    background: linear-gradient(
+        180deg, #64748b, #334155
+    );
+
+}
+
+#angulo-revolucion {
+
+    accent-color: #0891b2;
+
+}
+
+@media (max-width: 700px) {
+
+    .angulo-revolucion {
+        font-size: 40px;
+    }
+
+    .escala-revolucion {
+        font-size: 12px;
+    }
+
+}
+/* DESARROLLO PLANO DEL CILINDRO */
+
+#desplegar-cilindro {
+    background: linear-gradient(
+        180deg, #22c55e, #15803d
+    );
+}
+
+#pausar-desarrollo-cil {
+    background: linear-gradient(
+        180deg, #f59e0b, #d97706
+    );
+}
+
+#reiniciar-desarrollo-cil {
+    background: linear-gradient(
+        180deg, #64748b, #334155
+    );
+}
+
+/* LABORATORIO SUBMARINO DE VOLÚMENES */
+
+#llenar-cilindro {
+    background: linear-gradient(
+        180deg, #38bdf8, #0369a1
+    );
+}
+
+#pausar-volumen-cil {
+    background: linear-gradient(
+        180deg, #fbbf24, #d97706
+    );
+}
+
+#vaciar-cilindro {
+    background: linear-gradient(
+        180deg, #ef4444, #b91c1c
+    );
+}
+
+.barra-volumen-cilindro {
+
+    height: 20px;
+
+    margin: 15px 12%;
+
+    background: #dbeafe;
+
+    border: 3px solid white;
+    border-radius: 30px;
+
+    overflow: hidden;
+
+    box-shadow:
+        inset 0 2px 8px #0369a122;
+
+}
+
+#progreso-volumen-cil {
+
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg, #67e8f9, #0284c7, #0369a1
+    );
+
+    border-radius: 30px;
+
+}
+
+.formula-agua-cilindro {
+
+    background: linear-gradient(
+        145deg, #e0f2fe, #bae6fd
+    );
+
+    border: 2px solid #38bdf8;
+
+}
+
+.formula-agua-cilindro h3,
+.formula-agua-cilindro .resultado-cilindro {
+
+    color: #0369a1;
+
+}
+
+.formula-agua-cilindro p {
+
+    margin-top: 12px;
+
+    font-size: 18px;
+
+}
+
+#nivel-cilindro-valor {
+
+    color: #0284c7;
+
+}

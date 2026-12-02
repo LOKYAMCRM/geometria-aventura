@@ -1,0 +1,705 @@
+
+/* MUNDOS 02, 03 Y 04 - PRISMAS */
+
+#modulo-prismas {
+
+    --principal: #174e9c;
+    --secundario: #38bdf8;
+    --acento: #ffcf35;
+    --fondo: #e0f2fe;
+
+    min-height: 100vh;
+    padding: 25px;
+
+    color: #17375e;
+
+    background: linear-gradient(
+        150deg,
+        var(--fondo),
+        #ffffff
+    );
+}
+
+/* IDENTIDAD DE CADA MUNDO */
+
+#modulo-prismas[data-mundo="2"] {
+    --principal: #174e9c;
+    --secundario: #38bdf8;
+    --fondo: #dbeafe;
+}
+
+#modulo-prismas[data-mundo="3"] {
+    --principal: #a16207;
+    --secundario: #eab308;
+    --fondo: #fef3c7;
+}
+
+#modulo-prismas[data-mundo="4"] {
+    --principal: #c2410c;
+    --secundario: #fb923c;
+    --fondo: #ffedd5;
+}
+
+/* CABECERA */
+
+.cabecera-prismas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: var(--principal);
+    padding-bottom: 25px;
+}
+
+.titulo-mundo-prismas {
+    text-align: center;
+}
+
+.titulo-mundo-prismas span {
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 4px;
+}
+
+.titulo-mundo-prismas h1 {
+    font-size: clamp(28px, 4vw, 52px);
+    margin: 7px 0;
+}
+
+.titulo-mundo-prismas p {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+#volver-mapa-prismas {
+    background: var(--principal);
+    color: white;
+    padding: 14px 22px;
+    border: 2px solid white;
+    border-radius: 15px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.sello-prismas {
+    font-size: clamp(20px, 2vw, 30px);
+    color: #ffcf35;
+    font-weight: 900;
+    -webkit-text-stroke: 1px var(--principal);
+    text-shadow: 0 3px 0 var(--principal);
+}
+
+/* MENÚ */
+
+.menu-prismas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.menu-prismas button {
+    padding: 17px 10px;
+    border: 2px solid white;
+    border-radius: 16px;
+    background: #ffffffaa;
+    color: var(--principal);
+    font-size: clamp(15px, 1.5vw, 21px);
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #00000010;
+    transition: .25s;
+}
+
+.menu-prismas button:hover,
+.menu-prismas button.activo {
+    background: var(--principal);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* ÁREA DE TRABAJO */
+
+#contenido-prismas {
+    max-width: 1600px;
+    margin: auto;
+}
+
+.prismas-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+}
+
+/* VISOR 3D */
+
+.panel-prisma-3d {
+    position: relative;
+    border: 3px solid white;
+    border-radius: 25px;
+    overflow: hidden;
+
+    background: radial-gradient(
+        ellipse at center,
+        #ffffff,
+        var(--fondo)
+    );
+
+    box-shadow: 0 10px 35px #00000015;
+}
+
+#canvas-prisma {
+    display: block;
+    width: 100%;
+    height: clamp(350px, 57vh, 700px);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+#canvas-prisma:active {
+    cursor: grabbing;
+}
+
+.ayuda-prisma {
+    text-align: center;
+    padding: 18px;
+    color: var(--principal);
+    font-weight: bold;
+}
+
+/* PANEL DE CONTROLES */
+
+.panel-prisma-info {
+    padding: 25px;
+    border: 3px solid white;
+    border-radius: 25px;
+    background: #ffffffcc;
+    box-shadow: 0 10px 35px #00000015;
+}
+
+.panel-prisma-info h2 {
+    font-size: 29px;
+    color: var(--principal);
+    margin-bottom: 20px;
+}
+
+.control-prisma {
+    margin: 20px 0;
+}
+
+.control-prisma label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.control-prisma select {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid var(--secundario);
+    border-radius: 12px;
+    background: white;
+    color: var(--principal);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.control-prisma input[type="range"] {
+    width: 100%;
+    accent-color: var(--principal);
+}
+
+/* CLASIFICACIÓN */
+
+.tipo-prisma {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.tipo-prisma button {
+    padding: 14px 8px;
+    border: 2px solid var(--secundario);
+    border-radius: 12px;
+    background: white;
+    color: var(--principal);
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tipo-prisma button.activo {
+    color: white;
+    background: var(--principal);
+}
+
+/* CARAS, VÉRTICES Y ARISTAS */
+
+.datos-prisma {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.datos-prisma > div {
+    background: var(--fondo);
+    border-radius: 15px;
+    text-align: center;
+    padding: 18px 5px;
+}
+
+.datos-prisma strong {
+    display: block;
+    font-size: 38px;
+    color: var(--principal);
+}
+
+.datos-prisma span {
+    display: block;
+    font-size: 15px;
+    margin-top: 7px;
+}
+
+/* ELEMENTOS VISIBLES */
+
+.opciones-prisma {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.opciones-prisma label {
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.opciones-prisma input {
+    accent-color: var(--principal);
+}
+
+/* FÓRMULAS */
+
+.formula-prisma {
+    background: var(--fondo);
+    border-radius: 18px;
+    padding: 20px;
+    margin: 15px 0;
+    text-align: center;
+}
+
+.formula-prisma h3 {
+    font-size: 17px;
+    color: var(--principal);
+    margin-bottom: 15px;
+}
+
+.formula-prisma .expresion {
+    font-family: Cambria, Georgia, serif;
+    font-size: 28px;
+}
+
+.resultado-prisma {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--principal);
+    margin-top: 15px;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 850px) {
+
+    #modulo-prismas {
+        padding: 12px;
+    }
+
+    .cabecera-prismas {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .menu-prismas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .prismas-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-prisma-info {
+        padding: 16px;
+    }
+
+}
+
+/* TEORÍA VISUAL DE PRISMAS */
+
+.teoria-prismas {
+    max-width: 1500px;
+    margin: auto;
+    animation: entradaTeoriaPrisma .5s ease;
+}
+
+.cuadricula-teoria-prisma {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(min(100%, 320px), 1fr)
+    );
+    gap: 25px;
+}
+
+.tarjeta-prisma-teoria {
+    padding: 30px;
+    margin-bottom: 25px;
+    border: 3px solid white;
+    border-radius: 25px;
+    background: #ffffffdc;
+    box-shadow: 0 10px 30px #00000015;
+}
+
+.tarjeta-prisma-teoria h2 {
+    color: var(--principal);
+    font-size: clamp(24px, 3vw, 36px);
+    margin-bottom: 20px;
+}
+
+.tarjeta-prisma-teoria p {
+    font-size: clamp(18px, 1.8vw, 24px);
+    line-height: 1.6;
+    margin: 12px 0;
+}
+
+.tarjeta-prisma-teoria button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    color: white;
+    background: var(--principal);
+    border: none;
+    border-radius: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.tarjeta-prisma-teoria button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px #00000022;
+}
+
+.formula-grande-prisma {
+    margin: 25px 0;
+    padding: 25px 10px;
+    background: var(--fondo);
+    border-radius: 18px;
+    color: var(--principal);
+    font-family: Cambria, Georgia, serif;
+    font-size: clamp(25px, 3vw, 45px);
+    text-align: center;
+}
+
+.tabla-prismas {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: clamp(14px, 2vw, 23px);
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.tabla-prismas th {
+    background: var(--principal);
+    color: white;
+    padding: 18px 5px;
+}
+
+.tabla-prismas td {
+    padding: 15px 5px;
+    border-bottom: 2px solid var(--fondo);
+}
+
+.tabla-prismas tr:nth-child(even) {
+    background: var(--fondo);
+}
+
+.radical-prisma {
+    display: inline-flex;
+    align-items: center;
+}
+
+.radical-prisma > span {
+    border-top: 2px solid currentColor;
+    padding: 2px 4px 0;
+}
+
+.firma-teoria-prismas {
+    text-align: center;
+    color: var(--principal);
+    font-weight: 900;
+    font-size: 32px;
+    padding: 25px;
+}
+
+@keyframes entradaTeoriaPrisma {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ILUSTRACIONES DE LA TEORÍA */
+
+.grafico-teoria-prisma {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 20px 0;
+    padding: 15px;
+
+    border: 2px solid #ffffff;
+    border-radius: 20px;
+
+    background: radial-gradient(
+        ellipse at center,
+        #ffffff,
+        var(--fondo)
+    );
+}
+
+.grafico-teoria-prisma svg {
+    display: block;
+    width: 100%;
+    max-width: 330px;
+    height: auto;
+
+    filter: drop-shadow(
+        0 12px 8px #174e9c22
+    );
+
+    transition: transform .35s ease;
+}
+
+.tarjeta-prisma-teoria:hover svg {
+    transform: scale(1.07);
+}
+
+.cuadricula-teoria-prisma {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+@media (max-width: 700px) {
+
+    .cuadricula-teoria-prisma {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* DESARROLLO PLANO ANIMADO */
+
+#canvas-desarrollo-prisma {
+    display: block;
+    width: 100%;
+    height: clamp(350px, 58vh, 700px);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+#canvas-desarrollo-prisma:active {
+    cursor: grabbing;
+}
+
+.leyenda-desarrollo-prisma {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.leyenda-base {
+    color: #b77908;
+}
+
+.leyenda-lateral {
+    color: #2563eb;
+}
+
+.botones-desarrollo-prisma {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px;
+}
+
+.botones-desarrollo-prisma button {
+    padding: 15px 22px;
+    border: 2px solid white;
+    border-radius: 15px;
+    background: var(--principal);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #00000022;
+    transition: .25s;
+}
+
+.botones-desarrollo-prisma button:hover {
+    transform: translateY(-4px);
+}
+
+#desplegar-prisma {
+    background: linear-gradient(
+        180deg, #22c55e, #15803d
+    );
+}
+
+@media (max-width: 700px) {
+
+    .botones-desarrollo-prisma button {
+        padding: 12px;
+        font-size: 15px;
+    }
+
+}
+
+/* GRÁFICOS MATEMÁTICOS DE ÁREAS Y VOLÚMENES */
+
+.grafico-teoria-prisma svg text {
+    font-family: Cambria, Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    text-anchor: middle;
+    stroke: none;
+}
+
+#modulo-prismas[data-mundo="3"]
+.grafico-teoria-prisma svg,
+
+#modulo-prismas[data-mundo="4"]
+.grafico-teoria-prisma svg {
+    max-width: 380px;
+    height: 260px;
+}
+
+#modulo-prismas[data-mundo="3"]
+.cuadricula-teoria-prisma > article:last-child {
+    grid-column: 1 / -1;
+}
+
+#modulo-prismas[data-mundo="3"]
+.grafico-teoria-prisma {
+    background: radial-gradient(
+        ellipse, #ffffff, #fef3c7
+    );
+}
+
+#modulo-prismas[data-mundo="4"]
+.grafico-teoria-prisma {
+    background: radial-gradient(
+        ellipse, #ffffff, #ffedd5
+    );
+}
+
+.grafico-teoria-prisma {
+    overflow: hidden;
+}
+
+@media (max-width: 700px) {
+    .grafico-teoria-prisma svg {
+        max-width: 100%;
+    }
+}
+
+/* LABORATORIO DE VOLÚMENES */
+
+#canvas-volumen-prisma {
+    display: block;
+    width: 100%;
+    height: clamp(350px, 58vh, 700px);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+#canvas-volumen-prisma:active {
+    cursor: grabbing;
+}
+
+#llenar-prisma {
+    background: linear-gradient(
+        180deg, #38bdf8, #0284c7
+    );
+}
+
+#vaciar-prisma {
+    background: #dc2626;
+}
+
+#pausar-volumen {
+    background: #d97706;
+}
+
+.indicador-llenado {
+    padding: 15px 35px;
+    text-align: center;
+}
+
+#porcentaje-prisma {
+    display: block;
+    font-size: 42px;
+    font-weight: 900;
+    color: #0284c7;
+    margin-bottom: 12px;
+}
+
+.barra-llenado {
+    height: 20px;
+    border-radius: 30px;
+    background: #dbeafe;
+    overflow: hidden;
+    border: 2px solid white;
+}
+
+#progreso-llenado {
+    width: 0%;
+    height: 100%;
+    border-radius: 30px;
+    background: linear-gradient(
+        90deg, #38bdf8, #0369a1
+    );
+}
+
+.formula-liquido {
+    background: #e0f2fe;
+    border: 2px solid #38bdf8;
+}
+
+.formula-liquido h3,
+.formula-liquido .resultado-prisma {
+    color: #0284c7;
+}
+
+.formula-liquido p {
+    margin-top: 15px;
+    font-size: 17px;
+}

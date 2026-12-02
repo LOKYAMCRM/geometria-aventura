@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometría - Una gran aventura</title>
+    <link rel="stylesheet" href="static/css/style.css">
+<link rel="stylesheet" href="static/css/poliedros.css">
+<link rel="stylesheet" href="static/css/prismas.css">
+<link rel="stylesheet" href="static/css/cilindros.css">
+<link rel="stylesheet" href="static/css/piramides.css">
+</head>
+<body>
+
+    <section id="portada" class="portada">
+
+        <div class="cielo"></div>
+        <div class="sol"></div>
+        <div class="nube nube1"></div>
+        <div class="nube nube2"></div>
+        <div class="colina colina1"></div>
+        <div class="colina colina2"></div>
+        <div class="cesped"></div>
+
+        <div class="contenido-portada">
+
+            <span class="colegio">
+                COLEGIO PARTICULAR COOPERATIVO
+            </span>
+
+            <h1>GEOMETRÍA</h1>
+            <h2>Una gran aventura</h2>
+
+            <p>1.º de secundaria · IV Bimestre</p>
+
+<div class="autor">
+
+    <svg class="corona" viewBox="0 0 150 90">
+        <path d="M15 25 L43 46 L75 8 L107 46 L135 25 L119 77 L31 77 Z"
+              fill="#ffce32"
+              stroke="#b77908"
+              stroke-width="3"
+              stroke-linejoin="round"/>
+
+        <path d="M32 67 H118"
+              stroke="#fff0a0"
+              stroke-width="5"
+              stroke-linecap="round"/>
+
+        <circle cx="15" cy="22" r="7" fill="#ffe66a"/>
+        <circle cx="75" cy="8" r="7" fill="#ffe66a"/>
+        <circle cx="135" cy="22" r="7" fill="#ffe66a"/>
+
+        <path d="M75 37 L86 49 L75 61 L64 49 Z"
+              fill="#ef4444"/>
+    </svg>
+
+    <span>Prof. Myking</span>
+
+</div>
+
+<div class="dedicatoria">
+    <span class="adorno">✦ ♡ ✦</span>
+    <span class="carino">Con mucho cariño</span>
+    <strong>Para mis estudiantes de Excelencia :3</strong>
+</div>
+
+
+            <button id="comenzar">
+                Comenzar la aventura
+            </button>
+
+<button id="ver-estudiantes" class="boton-estudiantes">
+    ★ Mis estudiantes de excelencia ★
+</button>
+
+
+        </div>
+
+    </section>
+
+    
+<section id="temario" hidden>
+
+    <div class="mapa-aventura">
+
+        <img
+            src="static/imagenes/mundos/mapa_aventura.png"
+            class="imagen-mapa"
+            alt="Mapa de aventuras geométricas"
+        >
+
+        <button id="volver"
+                class="zona-inicio"
+                aria-label="Regresar al inicio">
+        </button>
+
+        <div id="mundos" class="zonas-mundos">
+
+            <button class="zona-mundo mundo-1"
+                    data-mundo="1"
+                    aria-label="Poliedros regulares">
+            </button>
+
+            <button class="zona-mundo mundo-2"
+                    data-mundo="2"
+                    aria-label="Clasificación de prismas">
+            </button>
+
+            <button class="zona-mundo mundo-3"
+                    data-mundo="3"
+                    aria-label="Área del prisma">
+            </button>
+
+            <button class="zona-mundo mundo-4"
+                    data-mundo="4"
+                    aria-label="Volumen del prisma">
+            </button>
+
+            <button class="zona-mundo mundo-5"
+                    data-mundo="5"
+                    aria-label="Área del cilindro">
+            </button>
+
+            <button class="zona-mundo mundo-6"
+                    data-mundo="6"
+                    aria-label="Volumen del cilindro">
+            </button>
+
+            <button class="zona-mundo mundo-7"
+                    data-mundo="7"
+                    aria-label="Pirámides">
+            </button>
+
+            <button class="zona-mundo mundo-8"
+                    data-mundo="8"
+                    aria-label="Conos">
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="estudiantes" hidden>
+
+    <button id="regresar-estudiantes">
+        ← Regresar al inicio
+    </button>
+
+    <div class="homenaje">
+
+        <div class="estrellas">✦ ★ ✦</div>
+
+        <h1>Mis estudiantes de excelencia</h1>
+
+        <p>
+            Los 24 protagonistas de esta gran aventura
+        </p>
+
+        <div id="lista-estudiantes"></div>
+
+        <div class="firma-profesor">
+            <span>👑</span>
+            <h2>Prof. Myking</h2>
+            <p>Con mucho cariño para todos ustedes :3</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="modulo-poliedros" hidden>
+
+    <header class="cabecera-poliedros">
+
+        <button id="volver-mapa">
+            ← Regresar al mapa
+        </button>
+
+        <div>
+            <span>MUNDO 01</span>
+            <h1>La cueva de los cristales</h1>
+        </div>
+
+        <div class="sello-poliedros">
+            👑 Prof. Myking
+        </div>
+
+    </header>
+
+    <nav class="menu-poliedros">
+
+        <button data-panel="teoria">
+            📖 Teoría
+        </button>
+
+        <button data-panel="explorador">
+            💎 Explorador 3D
+        </button>
+
+        <button data-panel="desarrollo">
+            📐 Desarrollo plano
+        </button>
+
+        <button data-panel="ejercicios">
+            ✏️ Ejercicios
+        </button>
+
+    </nav>
+
+    <main id="contenido-poliedros">
+
+        <div id="visor-poliedros"></div>
+
+    </main>
+
+</section>
+
+<!-- MUNDOS 02, 03 Y 04 - PRISMAS -->
+
+<section id="modulo-prismas" hidden>
+
+    <header class="cabecera-prismas">
+
+        <button id="volver-mapa-prismas">
+            ← Regresar al mapa
+        </button>
+
+        <div class="titulo-mundo-prismas">
+
+            <span id="numero-mundo-prismas">
+                MUNDO 02
+            </span>
+
+            <h1 id="titulo-mundo-prismas">
+                La ciudad perdida
+            </h1>
+
+            <p id="tema-mundo-prismas">
+                Prismas y clasificación
+            </p>
+
+        </div>
+
+        <div class="sello-prismas">
+            👑 Prof. Myking
+        </div>
+
+    </header>
+
+    <nav class="menu-prismas">
+
+        <button data-prisma-panel="teoria">
+            📖 Teoría
+        </button>
+
+        <button data-prisma-panel="explorador">
+            🏙️ Explorador 3D
+        </button>
+
+        <button data-prisma-panel="desarrollo">
+            📐 Desarrollo plano
+        </button>
+
+        <button data-prisma-panel="ejercicios">
+            ✏️ Ejercicios
+        </button>
+
+    </nav>
+
+    <main id="contenido-prismas">
+
+        <div id="visor-prismas"></div>
+
+    </main>
+
+</section>
+
+<!-- MUNDOS 05 Y 06 - CILINDROS -->
+
+<section id="modulo-cilindros" hidden>
+
+    <header class="cabecera-cilindros">
+
+        <button id="volver-mapa-cilindros">
+            ← Regresar al mapa
+        </button>
+
+        <div class="titulo-cilindros">
+
+            <span id="numero-mundo-cilindros">
+                MUNDO 05
+            </span>
+
+            <h1 id="titulo-mundo-cilindros">
+                El planeta de los robots
+            </h1>
+
+            <p id="tema-mundo-cilindros">
+                Área del cilindro
+            </p>
+
+        </div>
+
+        <div class="sello-cilindros">
+            👑 Prof. Myking
+        </div>
+
+    </header>
+
+    <nav class="menu-cilindros">
+
+        <button data-cilindro-panel="teoria">
+            📖 Teoría
+        </button>
+
+        <button data-cilindro-panel="explorador">
+            🌀 Explorador 3D
+        </button>
+
+        <button data-cilindro-panel="revolucion">
+            🔄 Sólido de revolución
+        </button>
+
+        <button data-cilindro-panel="simulacion">
+            📐 Desarrollo plano
+        </button>
+
+        <button data-cilindro-panel="ejercicios">
+            ✏️ Ejercicios
+        </button>
+
+    </nav>
+
+    <main id="contenido-cilindros">
+
+        <div id="visor-cilindros"></div>
+
+    </main>
+
+</section>
+
+<!-- MUNDO 07 - PIRÁMIDES DE EGIPTO -->
+
+<section id="modulo-piramides" hidden>
+
+    <header class="cabecera-piramides">
+
+        <button id="volver-mapa-piramides">
+            ← Regresar al mapa
+        </button>
+
+        <div class="titulo-piramides">
+
+            <span>MUNDO 07</span>
+
+            <h1>Las pirámides de Egipto</h1>
+
+            <p>Geometría de las pirámides</p>
+
+        </div>
+
+        <div class="sello-piramides">
+            👑 Prof. Myking
+        </div>
+
+    </header>
+
+    <nav class="menu-piramides">
+
+        <button data-piramide-panel="teoria">
+            📖 Teoría
+        </button>
+
+        <button data-piramide-panel="explorador">
+            🔺 Explorador 3D
+        </button>
+
+        <button data-piramide-panel="desarrollo">
+            📐 Desarrollo plano
+        </button>
+
+        <button data-piramide-panel="volumen">
+            💧 Simulación de volumen
+        </button>
+
+        <button data-piramide-panel="ejercicios">
+            ✏️ Ejercicios
+        </button>
+
+    </nav>
+
+    <main id="contenido-piramides">
+
+        <div id="visor-piramides"></div>
+
+    </main>
+
+</section>
+
+    <script src="static/js/main.js"></script>
+    <script src="static/js/poliedros.js"></script>
+    <script src="static/js/prismas.js"></script>
+    <script src="static/js/cilindros.js"></script>
+    <script src="static/js/piramides.js"></script>
+
+</body>
+</html>
